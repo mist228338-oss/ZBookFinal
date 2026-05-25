@@ -1,0 +1,38 @@
+<Window x:Class="ZBookFinal.ReviewsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отзывы" Height="450" Width="600" WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="BookTitleText" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+        <DataGrid x:Name="ReviewsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Пользователь" Binding="{Binding Login}" Width="120"/>
+                <DataGridTextColumn Header="Оценка" Binding="{Binding Rating}" Width="60"/>
+                <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="300"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt,StringFormat='dd.MM.yyyy HH:mm'}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="2" Margin="0,10">
+            <TextBlock Text="Оставить отзыв:" FontWeight="Bold"/>
+            <ComboBox x:Name="RatingCombo" SelectedIndex="0" Margin="0,5" Width="80">
+                <ComboBoxItem>1</ComboBoxItem>
+                <ComboBoxItem>2</ComboBoxItem>
+                <ComboBoxItem>3</ComboBoxItem>
+                <ComboBoxItem>4</ComboBoxItem>
+                <ComboBoxItem>5</ComboBoxItem>
+                <ComboBoxItem>6</ComboBoxItem>
+                <ComboBoxItem>7</ComboBoxItem>
+                <ComboBoxItem>8</ComboBoxItem>
+                <ComboBoxItem>9</ComboBoxItem>
+                <ComboBoxItem>10</ComboBoxItem>
+            </ComboBox>
+            <TextBox x:Name="CommentBox" TextWrapping="Wrap" Height="80" Margin="0,5"/>
+            <Button Content="Отправить" Click="SubmitReview_Click" Width="100" HorizontalAlignment="Left" Margin="0,5"/>
+        </StackPanel>
+    </Grid>
+</Window>

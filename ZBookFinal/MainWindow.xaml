@@ -1,0 +1,46 @@
+﻿<Window x:Class="ZBookFinal.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+Title=" Книжная платформа" Height="550" Width="900" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Выйти" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Отчёты">
+                <MenuItem Header="Топ-5 книг по отзывам" Click="TopBooks_Click"/>
+                <MenuItem Header="Пользователи с оценкой 10" Click="TopRaters_Click"/>
+                <MenuItem Header="Статистика по жанрам" Click="GenreStats_Click"/>
+            </MenuItem>
+            <MenuItem x:Name="AdminMenu" Header="Администрирование" Visibility="Collapsed">
+                <MenuItem Header="Управление пользователями" Click="ManageUsers_Click"/>
+            </MenuItem>
+        </Menu>
+        <StackPanel DockPanel.Dock="Left" Width="200" Margin="10">
+            <TextBlock Text="Фильтр по жанру" FontWeight="Bold"/>
+            <ComboBox x:Name="GenreFilterCombo" SelectionChanged="GenreFilter_SelectionChanged"/>
+            <TextBlock Text="Поиск по названию" FontWeight="Bold" Margin="0,10,0,0"/>
+            <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged"/>
+            <Button Content="Мои списки чтения" Margin="0,20,0,0" Click="MyReadingLists_Click"/>
+            <Button x:Name="AddBookButton" Content="Добавить книгу" Margin="0,10" Click="AddBook_Click" Visibility="Collapsed"/>
+        </StackPanel>
+        <DataGrid x:Name="BooksGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="200"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding AuthorName}" Width="120"/>
+                <DataGridTextColumn Header="Рейтинг" Binding="{Binding AvgRating}" Width="80"/>
+                <DataGridTextColumn Header="Жанры" Binding="{Binding Genres}" Width="200"/>
+                <DataGridTemplateColumn Header="Действия" Width="200">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Отзывы" Click="Reviews_Click" Tag="{Binding BookID}" Margin="2"/>
+                                <Button Content="В список" Click="AddToList_Click" Tag="{Binding BookID}" Margin="2"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
